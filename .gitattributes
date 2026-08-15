@@ -1,0 +1,9 @@
+# Normalize line endings: repo stores LF, checkout is native.
+* text=auto eol=lf
+
+# Binary / vector assets should never be normalized.
+*.npy binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.svg text eol=lf
