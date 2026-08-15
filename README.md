@@ -21,8 +21,7 @@
 
 <div align="center">
 
-<!-- 📽️  Drop your recorded demo here → docs/assets/demo.gif -->
-<img src="docs/assets/demo.gif" alt="RepoSage answering a question with live agent activity" width="820" />
+<img src="docs/assets/demo.svg" alt="RepoSage answering a question with live agent activity" width="820" />
 
 <sub><i>Watch the Planner → Retriever → Analyst → Synthesizer → Critic pipeline work in real time.</i></sub>
 
@@ -127,8 +126,7 @@ reposage ask /path/to/some/project "How does the retry logic handle rate limits?
 ```
 
 <div align="center">
-<!-- 📽️ docs/assets/cli.gif -->
-<img src="docs/assets/cli.gif" alt="RepoSage CLI streaming an answer" width="720" />
+<img src="docs/assets/cli.svg" alt="RepoSage CLI streaming an answer" width="720" />
 </div>
 
 ### …or from the web UI
@@ -138,8 +136,7 @@ reposage serve      # → http://127.0.0.1:8000
 ```
 
 <div align="center">
-<!-- 📽️ docs/assets/web-ui.gif -->
-<img src="docs/assets/web-ui.gif" alt="RepoSage web UI" width="820" />
+<img src="docs/assets/web-ui.svg" alt="RepoSage web UI" width="820" />
 </div>
 
 ### Or with Docker

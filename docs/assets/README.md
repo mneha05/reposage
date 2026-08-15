@@ -1,19 +1,23 @@
 # Demo assets
 
-The main `README.md` references three screen recordings. Record them once and
-drop them here — the README will pick them up automatically.
+These are **hand-designed animated SVGs** — not recordings. They animate on
+GitHub (which renders SVG SMIL/CSS animations inside `<img>` tags), stay crisp at
+any zoom, weigh a few KB each, and never go stale. The main `README.md` already
+embeds them.
 
-| File | What to record |
-|------|----------------|
-| `demo.gif`   | The web UI answering one good question end-to-end, showing the agent pipeline lighting up (Planner → Retriever → Analyst → Synthesizer → Critic) and the answer streaming in with citations. **This is the hero image — make it your best one.** |
-| `web-ui.gif` | A calmer walkthrough of the web UI: indexing a repo, then asking a couple of questions. |
-| `cli.gif`    | `reposage ask …` in a terminal, streaming an answer with the live agent trace. |
+| File | Role |
+|------|------|
+| `demo.svg`   | **Hero.** The five-agent pipeline lighting up in sequence while an answer streams in with citations and a Critic verdict. |
+| `web-ui.svg` | A faithful mock of the web UI (sidebar + live activity + streamed answer). |
+| `cli.svg`    | A terminal: the command types in, the agent trace scrolls, the answer streams. |
+| `logo.svg`   | The RepoSage mark. |
 
-### Recording tips
+All three animations loop on a 12–14s cycle and match the app's dark theme
+(`#0b0e14` background, `#7c9cff` / `#56d4b0` accents).
 
-- **macOS/Windows:** [Kap](https://getkap.co/) or [ScreenToGif](https://www.screentogif.com/) export straight to GIF.
-- Record at a comfortable size (~820px wide for the UI, ~720px for the CLI).
-- Keep each clip 10–25s. Pick a question with an interesting, visibly *grounded* answer (e.g. "How does authentication work?").
-- Optimise the GIF (e.g. `gifsicle -O3`) so the README stays snappy on GitHub.
+### Want real screen recordings instead?
 
-`logo.svg` is already provided and renders immediately.
+Totally optional — the SVGs stand on their own. If you'd rather show the live
+product, record with [Kap](https://getkap.co/) or
+[ScreenToGif](https://www.screentogif.com/), export a GIF, drop it in this folder,
+and point the corresponding `<img src>` in `README.md` at the `.gif`.

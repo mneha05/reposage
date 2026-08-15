@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+  <defs>
+    <style>
+      text{font-size:13px}
+      .win{fill:#0e131c;stroke:#212838}
+      .bar{fill:#161c28}
+      .muted{fill:#8b96a8}.txt{fill:#e6edf3}
+      .yellow{fill:#f0b35b}.blue{fill:#7c9cff}.cyan{fill:#56d4b0}.mag{fill:#c98bff}
+      .caret{animation:blink 1s steps(2) infinite}
+      @keyframes blink{50%{opacity:0}}
+
+      .ln{opacity:0}
+      .l1{animation:k1 12s infinite}.l2{animation:k2 12s infinite}.l3{animation:k3 12s infinite}
+      .l4{animation:k4 12s infinite}.l5{animation:k5 12s infinite}.l6{animation:k6 12s infinite}
+      .l7{animation:k7 12s infinite}.l8{animation:k8 12s infinite}.l9{animation:k9 12s infinite}
+      .l10{animation:k10 12s infinite}
+      @keyframes k1{0%,12%{opacity:0}14%,95%{opacity:1}98%,100%{opacity:0}}
+      @keyframes k2{0%,20%{opacity:0}22%,95%{opacity:1}98%,100%{opacity:0}}
+      @keyframes k3{0%,28%{opacity:0}30%,95%{opacity:1}98%,100%{opacity:0}}
+      @keyframes k4{0%,35%{opacity:0}37%,95%{opacity:1}98%,100%{opacity:0}}
+      @keyframes k5{0%,43%{opacity:0}45%,95%{opacity:1}98%,100%{opacity:0}}
+      @keyframes k6{0%,51%{opacity:0}53%,95%{opacity:1}98%,100%{opacity:0}}
+      @keyframes k7{0%,56%{opacity:0}58%,95%{opacity:1}98%,100%{opacity:0}}
+      @keyframes k8{0%,63%{opacity:0}65%,95%{opacity:1}98%,100%{opacity:0}}
+      @keyframes k9{0%,72%{opacity:0}74%,95%{opacity:1}98%,100%{opacity:0}}
+      @keyframes k10{0%,80%{opacity:0}82%,95%{opacity:1}98%,100%{opacity:0}}
+    </style>
+    <clipPath id="type"><rect x="24" y="60" width="0" height="24">
+      <animate attributeName="width" dur="12s" repeatCount="indefinite"
+               values="0;0;430;430;0" keyTimes="0;0.015;0.10;0.95;1"/>
+    </rect></clipPath>
+  </defs>
+
+  <!-- terminal window -->
+  <rect class="win" width="720" height="440" rx="12"/>
+  <rect class="bar" width="720" height="34" rx="12"/>
+  <rect class="bar" y="18" width="720" height="16"/>
+  <circle cx="22" cy="17" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="17" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="17" r="6" fill="#27c93f"/>
+  <text x="360" y="21" text-anchor="middle" class="muted" font-size="11">reposage — bash</text>
+
+  <!-- typed command (revealed by clip) -->
+  <g clip-path="url(#type)">
+    <text x="24" y="78" class="cyan">$ <tspan class="txt">reposage ask . "How does the retry logic work?"</tspan></text>
+  </g>
+  <rect class="caret cyan" x="456" y="66" width="7" height="15"/>
+
+  <!-- live agent trace -->
+  <g class="ln l1"><text x="24" y="112"><tspan class="yellow">● planner</tspan> <tspan class="muted">Decomposing the question into a plan…</tspan></text></g>
+  <g class="ln l2"><text x="24" y="136"><tspan class="blue">● retriever</tspan> <tspan class="muted">Packed 9 chunks (~1.3k / 8k tokens, 4 dropped)</tspan></text></g>
+  <g class="ln l3"><text x="40" y="160"><tspan class="cyan">→ tool</tspan> <tspan class="txt">grep("backoff")</tspan></text></g>
+  <g class="ln l4"><text x="40" y="184"><tspan class="cyan">→ tool</tspan> <tspan class="txt">read_file(client.py:88-140)</tspan></text></g>
+  <g class="ln l5"><text x="24" y="208"><tspan class="mag">● analyst</tspan> <tspan class="muted">Evidence gathered.</tspan></text></g>
+
+  <!-- streamed answer -->
+  <g class="ln l6"><text x="24" y="244" class="cyan" font-weight="bold">Answer:</text></g>
+  <g class="ln l7"><text x="24" y="268" class="txt">Retries use exponential backoff. On an HTTP 429, the</text></g>
+  <g class="ln l8"><text x="24" y="292" class="txt"><tspan class="blue">_retry()</tspan> helper sleeps 2**attempt seconds (capped at 60s),</text></g>
+
+  <!-- critic + sources -->
+  <g class="ln l9"><text x="24" y="332"><tspan class="txt" font-weight="bold">Critic:</tspan> <tspan class="cyan">solid (0.93)</tspan> <tspan class="muted">— well grounded in the evidence.</tspan></text></g>
+  <g class="ln l10"><text x="24" y="360" class="muted">Sources: <tspan class="muted">client.py:88-140 · client.py:150-166</tspan></text></g>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c9cff"/><stop offset="1" stop-color="#56d4b0"/>
+    </linearGradient>
+    <style>
+      .bg{fill:#0b0e14}.panel{fill:#121722;stroke:#212838}
+      .muted{fill:#8b96a8}.txt{fill:#e6edf3}.acc{fill:#7c9cff}.acc2{fill:#56d4b0}
+      text{font-size:13px}
+
+      /* master loop = 14s */
+      .q,.a1,.a2,.a3,.chip,.verdict,.tool{opacity:0}
+      .q{animation:fq 14s infinite}
+      @keyframes fq{0%,1%{opacity:0}4%{opacity:1}94%{opacity:1}98%,100%{opacity:0}}
+      .caret{animation:blink 1s steps(2) infinite}
+      @keyframes blink{50%{opacity:0}}
+
+      .tool{animation:ft 14s infinite}
+      @keyframes ft{0%,26%{opacity:0}30%{opacity:1}42%{opacity:1}45%,100%{opacity:0}}
+
+      .a1{animation:fa 14s infinite}.a2{animation:fa 14s infinite}.a3{animation:fa 14s infinite}
+      .a1{animation-delay:-8.0s}.a2{animation-delay:-8.7s}.a3{animation-delay:-9.4s}
+      @keyframes fa{0%,0.5%{opacity:0}3%{opacity:1}62%{opacity:1}64%,100%{opacity:0}}
+
+      .chip,.verdict{animation:fc 14s infinite}
+      @keyframes fc{0%,74%{opacity:0}78%{opacity:1}94%{opacity:1}97%,100%{opacity:0}}
+
+      /* pipeline dots: gray -> active(blue) -> done(green) -> reset */
+      .d1{animation:s1 14s infinite}.d2{animation:s2 14s infinite}
+      .d3{animation:s3 14s infinite}.d4{animation:s4 14s infinite}.d5{animation:s5 14s infinite}
+      @keyframes s1{0%,6%{fill:#2a3346}7%,13%{fill:#7c9cff}14%,92%{fill:#56d4b0}94%,100%{fill:#2a3346}}
+      @keyframes s2{0%,13%{fill:#2a3346}14%,24%{fill:#7c9cff}25%,92%{fill:#56d4b0}94%,100%{fill:#2a3346}}
+      @keyframes s3{0%,24%{fill:#2a3346}25%,42%{fill:#7c9cff}43%,92%{fill:#56d4b0}94%,100%{fill:#2a3346}}
+      @keyframes s4{0%,42%{fill:#2a3346}43%,63%{fill:#7c9cff}64%,92%{fill:#56d4b0}94%,100%{fill:#2a3346}}
+      @keyframes s5{0%,63%{fill:#2a3346}64%,74%{fill:#7c9cff}75%,92%{fill:#56d4b0}94%,100%{fill:#2a3346}}
+
+      /* halo pulse only while a stage is active */
+      .h1,.h2,.h3,.h4,.h5{opacity:0;fill:none;stroke:#7c9cff;stroke-width:2}
+      .h1{animation:p1 14s infinite}.h2{animation:p2 14s infinite}
+      .h3{animation:p3 14s infinite}.h4{animation:p4 14s infinite}.h5{animation:p5 14s infinite}
+      @keyframes p1{7%,13%{opacity:.6}0%,6.9%,13.1%,100%{opacity:0}}
+      @keyframes p2{14%,24%{opacity:.6}0%,13.9%,24.1%,100%{opacity:0}}
+      @keyframes p3{25%,42%{opacity:.6}0%,24.9%,42.1%,100%{opacity:0}}
+      @keyframes p4{43%,63%{opacity:.6}0%,42.9%,63.1%,100%{opacity:0}}
+      @keyframes p5{64%,74%{opacity:.6}0%,63.9%,74.1%,100%{opacity:0}}
+
+      /* label brightening as each stage activates */
+      .lb1{animation:b1 14s infinite}.lb2{animation:b2 14s infinite}
+      .lb3{animation:b3 14s infinite}.lb4{animation:b4 14s infinite}.lb5{animation:b5 14s infinite}
+      @keyframes b1{0%,6%{fill:#8b96a8}8%,92%{fill:#e6edf3}94%,100%{fill:#8b96a8}}
+      @keyframes b2{0%,13%{fill:#8b96a8}15%,92%{fill:#e6edf3}94%,100%{fill:#8b96a8}}
+      @keyframes b3{0%,24%{fill:#8b96a8}26%,92%{fill:#e6edf3}94%,100%{fill:#8b96a8}}
+      @keyframes b4{0%,42%{fill:#8b96a8}44%,92%{fill:#e6edf3}94%,100%{fill:#8b96a8}}
+      @keyframes b5{0%,63%{fill:#8b96a8}65%,92%{fill:#e6edf3}94%,100%{fill:#8b96a8}}
+
+      /* travelling pulse along the pipeline */
+      .flow{fill:#56d4b0;animation:flow 14s infinite}
+      @keyframes flow{
+        0%,6%{transform:translateX(0px);opacity:0}
+        7%{opacity:1}
+        13%{transform:translateX(160px)}
+        25%{transform:translateX(320px)}
+        43%{transform:translateX(490px)}
+        64%{transform:translateX(650px)}
+        74%{transform:translateX(650px);opacity:1}
+        78%,100%{opacity:0}
+      }
+    </style>
+  </defs>
+
+  <rect class="bg" width="860" height="500" rx="16"/>
+
+  <!-- header -->
+  <circle cx="34" cy="34" r="13" fill="url(#accent)"/>
+  <text x="55" y="39" class="txt" font-weight="bold">RepoSage</text>
+  <text x="140" y="39" class="muted">multi-agent codebase intelligence</text>
+
+  <!-- question bar -->
+  <rect class="panel" x="24" y="60" width="812" height="46" rx="10"/>
+  <text x="42" y="88" class="muted">ask ▸</text>
+  <g class="q"><text x="82" y="88" class="txt">How does authentication work in this repo?</text></g>
+  <rect class="caret acc" x="470" y="76" width="8" height="16"/>
+
+  <!-- pipeline -->
+  <g>
+    <line x1="106" y1="170" x2="234" y2="170" stroke="#212838" stroke-width="2"/>
+    <line x1="266" y1="170" x2="394" y2="170" stroke="#212838" stroke-width="2"/>
+    <line x1="426" y1="170" x2="554" y2="170" stroke="#212838" stroke-width="2"/>
+    <line x1="586" y1="170" x2="714" y2="170" stroke="#212838" stroke-width="2"/>
+
+    <circle class="flow" cx="90" cy="170" r="4"/>
+
+    <circle class="h1" cx="90"  cy="170" r="16"/><circle class="d1" cx="90"  cy="170" r="7"/>
+    <circle class="h2" cx="250" cy="170" r="16"/><circle class="d2" cx="250" cy="170" r="7"/>
+    <circle class="h3" cx="410" cy="170" r="16"/><circle class="d3" cx="410" cy="170" r="7"/>
+    <circle class="h4" cx="570" cy="170" r="16"/><circle class="d4" cx="570" cy="170" r="7"/>
+    <circle class="h5" cx="730" cy="170" r="16"/><circle class="d5" cx="730" cy="170" r="7"/>
+
+    <text class="lb1" x="90"  y="202" text-anchor="middle">Planner</text>
+    <text class="lb2" x="250" y="202" text-anchor="middle">Retriever</text>
+    <text class="lb3" x="410" y="202" text-anchor="middle">Analyst</text>
+    <text class="lb4" x="570" y="202" text-anchor="middle">Synthesizer</text>
+    <text class="lb5" x="730" y="202" text-anchor="middle">Critic</text>
+  </g>
+
+  <!-- answer panel -->
+  <rect class="panel" x="24" y="234" width="812" height="234" rx="12"/>
+  <text x="42" y="262" class="muted" font-size="11">ANSWER</text>
+
+  <!-- fleeting tool call during analyst phase -->
+  <g class="tool">
+    <rect x="42" y="274" width="230" height="24" rx="6" fill="#0e131c" stroke="#212838"/>
+    <text x="54" y="290" class="acc2" font-size="12">analyst → grep("issue_token")</text>
+  </g>
+
+  <g class="a1"><text x="42" y="316" class="txt">Authentication lives in <tspan class="acc2">auth.py</tspan>. The</text></g>
+  <g class="a2"><text x="42" y="342" class="txt"><tspan class="acc">authenticate()</tspan> function verifies credentials via</text></g>
+  <g class="a3"><text x="42" y="368" class="txt"><tspan class="acc">check_password()</tspan> and issues a session token on success.</text></g>
+
+  <!-- citation chips -->
+  <g class="chip">
+    <rect x="42" y="392" width="118" height="24" rx="6" fill="#1a2030" stroke="#212838"/>
+    <text x="54" y="408" class="muted" font-size="11">auth.py:42-58</text>
+    <rect x="170" y="392" width="120" height="24" rx="6" fill="#1a2030" stroke="#212838"/>
+    <text x="182" y="408" class="muted" font-size="11">session.py:12-30</text>
+  </g>
+
+  <!-- critic verdict -->
+  <g class="verdict">
+    <rect x="42" y="428" width="300" height="28" rx="8" fill="#0e131c" stroke="#2f6f5b"/>
+    <text x="56" y="446" class="acc2" font-size="12">✓ Critic: solid · 95% confidence</text>
+  </g>
+</svg>
