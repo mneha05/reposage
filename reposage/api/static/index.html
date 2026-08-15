@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RepoSage · multi-agent codebase intelligence</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel-2: #0e131c;
+    --border: #212838;
+    --text: #e6edf3;
+    --muted: #8b96a8;
+    --accent: #7c9cff;
+    --accent-2: #56d4b0;
+    --warn: #f0b35b;
+    --err: #ff6b6b;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #17203a 0%, var(--bg) 55%);
+    color: var(--text); font-family: var(--sans); min-height: 100vh;
+  }
+  header {
+    display: flex; align-items: center; gap: 14px; padding: 18px 26px;
+    border-bottom: 1px solid var(--border); position: sticky; top: 0;
+    backdrop-filter: blur(8px); background: rgba(11,14,20,0.7); z-index: 5;
+  }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-weight: 800; color: #0b0e14;
+    box-shadow: 0 4px 20px rgba(124,156,255,0.35);
+  }
+  header h1 { font-size: 18px; margin: 0; letter-spacing: 0.2px; }
+  header .tag { color: var(--muted); font-size: 13px; }
+  .badge { margin-left: auto; font-size: 12px; color: var(--muted);
+    border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 20px; padding: 22px 26px; max-width: 1400px; margin: 0 auto; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 14px; }
+  label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
+  input[type=text] {
+    width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); font-family: var(--mono); font-size: 13px; outline: none;
+  }
+  input[type=text]:focus { border-color: var(--accent); }
+  button {
+    margin-top: 12px; width: 100%; padding: 11px; border-radius: 10px; border: none; cursor: pointer;
+    font-weight: 600; font-size: 14px; color: #0b0e14;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    transition: transform .05s ease, opacity .2s;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:disabled { opacity: .5; cursor: default; transform: none; }
+  button.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+  .status { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+  .status b { color: var(--accent-2); }
+
+  .pipeline { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .stage { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #2a3346; flex: none; transition: all .3s; }
+  .stage.active .dot { background: var(--accent); box-shadow: 0 0 0 4px rgba(124,156,255,0.2); }
+  .stage.done .dot { background: var(--accent-2); }
+  .stage.active { color: var(--text); }
+
+  .right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .ask-row { display: flex; gap: 10px; }
+  .ask-row input { flex: 1; margin: 0; }
+  .ask-row button { width: auto; margin: 0; padding: 11px 22px; }
+
+  .activity { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .ev { font-size: 12.5px; line-height: 1.5; padding: 9px 11px; border-radius: 9px;
+    background: var(--panel-2); border-left: 3px solid var(--border); }
+  .ev .who { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--accent); }
+  .ev.tool { border-left-color: var(--accent-2); }
+  .ev.tool .who { color: var(--accent-2); }
+  .ev.plan .who, .ev.critique .who { color: var(--warn); }
+  .ev.error { border-left-color: var(--err); } .ev.error .who { color: var(--err); }
+  .ev code { font-family: var(--mono); background: #1a2030; padding: 1px 5px; border-radius: 5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { font-family: var(--mono); font-size: 11px; color: var(--muted); background: #1a2030; border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+
+  .answer { font-size: 15px; line-height: 1.7; }
+  .answer:empty::before { content: "Ask a question about the indexed codebase to see the agents work."; color: var(--muted); }
+  .answer h3 { font-size: 16px; margin: 18px 0 8px; }
+  .answer p { margin: 10px 0; }
+  .answer pre { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; }
+  .answer code { font-family: var(--mono); font-size: 13px; }
+  .answer :not(pre) > code { background: #1a2030; padding: 1px 6px; border-radius: 5px; color: var(--accent-2); }
+  .cursor { display: inline-block; width: 8px; height: 16px; background: var(--accent); vertical-align: text-bottom; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .verdict { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 13px;
+    background: var(--panel-2); border: 1px solid var(--border); }
+  .verdict.show { display: block; }
+  .verdict .v-solid { color: var(--accent-2); } .verdict .v-minor { color: var(--warn); } .verdict .v-unsupported { color: var(--err); }
+  .cites { margin-top: 14px; }
+  .cites .chip { cursor: default; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">R</div>
+  <div>
+    <h1>RepoSage</h1>
+    <div class="tag">Multi-agent codebase intelligence · RAG + context windowing</div>
+  </div>
+  <div class="badge" id="modelBadge">idle</div>
+</header>
+
+<main>
+  <aside class="panel">
+    <h2>Repository</h2>
+    <label for="repoPath">Local path to index</label>
+    <input type="text" id="repoPath" placeholder="/path/to/your/repo" />
+    <button id="indexBtn">Index repository</button>
+    <div class="status" id="repoStatus">No repository indexed yet.</div>
+
+    <h2 style="margin-top:24px;">Agent pipeline</h2>
+    <div class="pipeline" id="pipeline">
+      <div class="stage" data-stage="planner"><span class="dot"></span> Planner · decompose question</div>
+      <div class="stage" data-stage="retriever"><span class="dot"></span> Retriever · RAG + context window</div>
+      <div class="stage" data-stage="analyst"><span class="dot"></span> Analyst · tool-driven deep dive</div>
+      <div class="stage" data-stage="synthesizer"><span class="dot"></span> Synthesizer · streamed answer</div>
+      <div class="stage" data-stage="critic"><span class="dot"></span> Critic · verify vs. evidence</div>
+    </div>
+  </aside>
+
+  <section class="right">
+    <div class="panel">
+      <h2>Ask</h2>
+      <div class="ask-row">
+        <input type="text" id="question" placeholder="e.g. How does authentication work? Where is the retry logic?" />
+        <button id="askBtn">Ask</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Live agent activity</h2>
+      <div class="activity" id="activity"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Answer</h2>
+      <div class="answer" id="answer"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="cites" id="cites"></div>
+    </div>
+  </section>
+</main>
+
+<footer>Built with FastAPI + Claude · streaming multi-agent RAG · <a href="https://github.com/your-username/reposage">source</a></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let currentRepo = null;
+
+async function refreshStatus() {
+  const r = await fetch('/api/status' + (currentRepo ? '?repo=' + encodeURIComponent(currentRepo) : ''));
+  const s = await r.json();
+  if (s.indexed && s.manifest) {
+    currentRepo = s.repo;
+    $('repoPath').value = s.repo;
+    $('repoStatus').innerHTML =
+      `Indexed <b>${s.manifest.files_indexed}</b> files · <b>${s.manifest.chunks_indexed}</b> chunks · embedder <b>${s.manifest.embedder}</b>`;
+    $('modelBadge').textContent = 'ready';
+  } else {
+    $('repoStatus').textContent = 'No repository indexed yet.';
+  }
+}
+
+$('indexBtn').addEventListener('click', async () => {
+  const path = $('repoPath').value.trim();
+  if (!path) return;
+  $('indexBtn').disabled = true;
+  $('indexBtn').textContent = 'Indexing…';
+  $('repoStatus').textContent = 'Walking, chunking and embedding the repository…';
+  try {
+    const r = await fetch('/api/ingest', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({repo_path: path})
+    });
+    if (!r.ok) { const e = await r.json(); throw new Error(e.detail || 'ingest failed'); }
+    const res = await r.json();
+    currentRepo = res.repo_root;
+    $('repoStatus').innerHTML =
+      `Indexed <b>${res.files_indexed}</b> files · <b>${res.chunks_indexed}</b> chunks · ` +
+      `embedder <b>${res.embedder}</b> · ${res.elapsed_s.toFixed(1)}s`;
+    $('modelBadge').textContent = 'ready';
+  } catch (err) {
+    $('repoStatus').textContent = 'Error: ' + err.message;
+  } finally {
+    $('indexBtn').disabled = false;
+    $('indexBtn').textContent = 'Index repository';
+  }
+});
+
+function setStage(name, state) {
+  document.querySelectorAll('.stage').forEach(s => {
+    if (s.dataset.stage === name) { s.classList.remove('active','done'); s.classList.add(state); }
+  });
+}
+function resetPipeline() {
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('active','done'));
+}
+
+function addEvent(cls, who, html) {
+  const el = document.createElement('div');
+  el.className = 'ev ' + cls;
+  el.innerHTML = `<span class="who">${who}</span><div>${html}</div>`;
+  $('activity').appendChild(el);
+  $('activity').scrollTop = $('activity').scrollHeight;
+}
+
+// minimal, safe markdown → HTML
+function md(t) {
+  const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const blocks = t.split(/```/);
+  let out = '';
+  blocks.forEach((b, i) => {
+    if (i % 2 === 1) { out += '<pre><code>' + esc(b.replace(/^\w*\n/, '')) + '</code></pre>'; return; }
+    let h = esc(b)
+      .replace(/^### (.*)$/gm, '<h3>$1</h3>')
+      .replace(/^## (.*)$/gm, '<h3>$1</h3>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\n{2,}/g, '</p><p>')
+      .replace(/\n/g, '<br>');
+    out += '<p>' + h + '</p>';
+  });
+  return out;
+}
+
+$('question').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('askBtn').click(); });
+
+$('askBtn').addEventListener('click', () => {
+  const q = $('question').value.trim();
+  if (!q) return;
+  if (!currentRepo) { $('repoStatus').textContent = 'Index a repository first.'; return; }
+
+  $('askBtn').disabled = true;
+  $('activity').innerHTML = '';
+  $('answer').innerHTML = '';
+  $('cites').innerHTML = '';
+  $('verdict').className = 'verdict';
+  $('modelBadge').textContent = 'thinking…';
+  resetPipeline();
+
+  let rawAnswer = '';
+  const url = '/api/ask?question=' + encodeURIComponent(q) + '&repo=' + encodeURIComponent(currentRepo);
+  const es = new EventSource(url);
+
+  es.onmessage = (msg) => {
+    const ev = JSON.parse(msg.data);
+    switch (ev.type) {
+      case 'agent_start':
+        if (ev.agent) { setStage(ev.agent, 'active'); }
+        addEvent('', ev.agent, ev.text);
+        break;
+      case 'plan':
+        setStage('planner', 'done');
+        let chips = (ev.data.search_queries || []).map(c => `<span class="chip">${c}</span>`).join('');
+        addEvent('plan', 'planner', ev.text + `<div class="chips">${chips}</div>`);
+        break;
+      case 'retrieved':
+        setStage('retriever', 'done');
+        addEvent('', 'retriever', ev.text);
+        break;
+      case 'tool_call':
+        addEvent('tool', 'analyst → tool', `<code>${ev.text}</code>`);
+        break;
+      case 'findings':
+        setStage('analyst', 'done');
+        addEvent('', 'analyst', 'Evidence gathered.');
+        break;
+      case 'token':
+        setStage('synthesizer', 'active');
+        rawAnswer += ev.text;
+        $('answer').innerHTML = md(rawAnswer) + '<span class="cursor"></span>';
+        break;
+      case 'critique':
+        setStage('synthesizer', 'done');
+        setStage('critic', 'done');
+        const vmap = {solid:'v-solid', minor_issues:'v-minor', unsupported:'v-unsupported'};
+        const conf = ev.data.confidence != null ? (ev.data.confidence*100).toFixed(0)+'%' : '';
+        let issues = (ev.data.issues||[]).map(i => `<li>${i}</li>`).join('');
+        $('verdict').className = 'verdict show';
+        $('verdict').innerHTML =
+          `<b class="${vmap[ev.data.verdict]||''}">Critic verdict: ${ev.data.verdict} (${conf} confidence)</b>` +
+          `<div>${ev.text}</div>` + (issues ? `<ul>${issues}</ul>` : '');
+        break;
+      case 'run_complete':
+        $('answer').innerHTML = md(rawAnswer);
+        const cites = (ev.data.citations||[]).map(c => `<span class="chip">${c}</span>`).join('');
+        if (cites) $('cites').innerHTML = '<label>Sources</label><div class="chips">' + cites + '</div>';
+        $('modelBadge').textContent = 'ready';
+        $('askBtn').disabled = false;
+        es.close();
+        break;
+      case 'error':
+        addEvent('error', 'error', ev.text);
+        $('modelBadge').textContent = 'error';
+        $('askBtn').disabled = false;
+        es.close();
+        break;
+    }
+  };
+  es.addEventListener('done', () => { $('askBtn').disabled = false; es.close(); });
+  es.onerror = () => { $('askBtn').disabled = false; $('modelBadge').textContent = 'ready'; es.close(); };
+});
+
+refreshStatus();
+</script>
+</body>
+</html>
