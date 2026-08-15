@@ -34,6 +34,11 @@ class Settings(BaseSettings):
     top_k: int = 12
     context_token_budget: int = 8000
 
+    # --- re-ranking (MMR) --------------------------------------------------
+    rerank: bool = True  # diversify retrieved chunks with MMR
+    rerank_pool: int = 30  # candidate pool pulled before MMR narrows to top_k
+    mmr_lambda: float = 0.7  # 1.0 = pure relevance, lower = more diverse
+
     # --- Storage -----------------------------------------------------------
     index_dir: str = ".reposage"
 

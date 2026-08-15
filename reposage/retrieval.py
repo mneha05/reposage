@@ -12,6 +12,7 @@ from .chunking import Chunk
 from .config import Settings, get_settings
 from .context import PackedContext, pack_context
 from .embeddings import Embedder, build_embedder
+from .rerank import mmr_rerank
 from .vectorstore import VectorStore
 
 
@@ -40,8 +41,14 @@ class Retriever:
         return cls(store, embedder, settings)
 
     def search(self, query: str, top_k: int | None = None) -> list[tuple[Chunk, float]]:
+        """Retrieve the most relevant chunks, optionally diversified via MMR."""
+        k = top_k or self.settings.top_k
         vec = self.embedder.encode([query])[0]
-        return self.store.search(vec, top_k or self.settings.top_k)
+        if not self.settings.rerank:
+            return self.store.search(vec, k)
+        # Pull a larger candidate pool, then let MMR pick a diverse top-k.
+        pool = self.store.search_with_vectors(vec, max(k, self.settings.rerank_pool))
+        return mmr_rerank(vec, pool, k=k, lambda_=self.settings.mmr_lambda)
 
     def retrieve(
         self,

@@ -36,17 +36,34 @@ class VectorStore:
         self._matrix = np.vstack([self._matrix, vectors.astype(np.float32)])
         self._chunks.extend(chunks)
 
-    def search(self, query_vec: np.ndarray, top_k: int = 12) -> list[tuple[Chunk, float]]:
-        """Return the ``top_k`` most similar chunks with cosine scores."""
-        if len(self._chunks) == 0:
-            return []
+    def _top_idx(self, query_vec: np.ndarray, top_k: int) -> tuple[np.ndarray, np.ndarray]:
         q = query_vec.reshape(-1).astype(np.float32)
         scores = self._matrix @ q  # both sides L2-normalized -> cosine
         k = min(top_k, scores.shape[0])
         # argpartition for the top-k, then sort just those.
         idx = np.argpartition(-scores, k - 1)[:k]
         idx = idx[np.argsort(-scores[idx])]
+        return idx, scores
+
+    def search(self, query_vec: np.ndarray, top_k: int = 12) -> list[tuple[Chunk, float]]:
+        """Return the ``top_k`` most similar chunks with cosine scores."""
+        if len(self._chunks) == 0:
+            return []
+        idx, scores = self._top_idx(query_vec, top_k)
         return [(self._chunks[i], float(scores[i])) for i in idx]
+
+    def search_with_vectors(
+        self, query_vec: np.ndarray, top_k: int = 12
+    ) -> list[tuple[Chunk, float, np.ndarray]]:
+        """Like :meth:`search`, but also returns each chunk's embedding.
+
+        Used by MMR re-ranking, which needs candidate vectors to measure
+        pairwise diversity.
+        """
+        if len(self._chunks) == 0:
+            return []
+        idx, scores = self._top_idx(query_vec, top_k)
+        return [(self._chunks[i], float(scores[i]), self._matrix[i]) for i in idx]
 
     # --- persistence -------------------------------------------------------
     def save(self, directory: str | Path) -> None:
