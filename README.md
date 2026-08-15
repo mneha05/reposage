@@ -105,6 +105,15 @@ pip install -e .            # add ".[embeddings]" for neural embeddings
 cp .env.example .env        # then set ANTHROPIC_API_KEY
 ```
 
+> **🔑 Getting your API key.** RepoSage needs exactly **one** key — `ANTHROPIC_API_KEY`.
+> There are no other keys: embeddings run locally and the vector store is just
+> files on disk. To get one: sign up at
+> [console.anthropic.com](https://console.anthropic.com) → **add billing / a little
+> credit** (a few dollars is plenty; each question costs cents) → **API Keys →
+> Create Key** → paste it into `.env`. Keep it secret — `.env` is git-ignored.
+> Prefer neural embeddings? `pip install -e ".[embeddings]"` — that's a local model
+> download, **not** another key.
+
 ### 2. Index a repository
 
 ```bash
