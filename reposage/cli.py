@@ -1,8 +1,8 @@
 """RepoSage command-line interface.
 
-    reposage ingest <path>      build the index for a repository
-    reposage ask <path> "..."   ask a question (streamed, with live agent trace)
-    reposage serve              launch the web UI
+reposage ingest <path>      build the index for a repository
+reposage ask <path> "..."   ask a question (streamed, with live agent trace)
+reposage serve              launch the web UI
 """
 
 from __future__ import annotations

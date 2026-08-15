@@ -14,9 +14,9 @@ from typing import Any
 
 @dataclass
 class AgentEvent:
-    type: str            # e.g. "agent_start", "thought", "tool_call", "token", "answer"
-    agent: str = ""      # which agent emitted it
-    text: str = ""       # human-readable payload
+    type: str  # e.g. "agent_start", "thought", "tool_call", "token", "answer"
+    agent: str = ""  # which agent emitted it
+    text: str = ""  # human-readable payload
     data: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

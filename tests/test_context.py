@@ -13,7 +13,7 @@ def test_estimate_tokens_monotonic():
 
 def test_pack_respects_budget_and_orders_by_score():
     cands = [
-        (_chunk("a.py", 1, 10, "x" * 360), 0.9),   # ~100 tokens
+        (_chunk("a.py", 1, 10, "x" * 360), 0.9),  # ~100 tokens
         (_chunk("b.py", 1, 10, "y" * 360), 0.5),
         (_chunk("c.py", 1, 10, "z" * 360), 0.1),
     ]

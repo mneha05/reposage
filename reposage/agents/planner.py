@@ -64,8 +64,7 @@ def _parse_plan(raw: str, fallback_query: str) -> Plan:
         obj = json.loads(text)
         return Plan(
             restated=str(obj.get("restated", fallback_query)),
-            search_queries=[str(q) for q in obj.get("search_queries", [])][:6]
-            or [fallback_query],
+            search_queries=[str(q) for q in obj.get("search_queries", [])][:6] or [fallback_query],
             sub_questions=[str(q) for q in obj.get("sub_questions", [])][:4],
             needs_deep_dive=bool(obj.get("needs_deep_dive", True)),
         )

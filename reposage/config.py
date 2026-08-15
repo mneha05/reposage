@@ -17,9 +17,7 @@ class Settings(BaseSettings):
     matches the convention used by the Anthropic SDK.
     """
 
-    model_config = SettingsConfigDict(
-        env_file=".env", env_prefix="REPOSAGE_", extra="ignore"
-    )
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="REPOSAGE_", extra="ignore")
 
     # --- LLM ---------------------------------------------------------------
     anthropic_api_key: str = Field(default="", alias="ANTHROPIC_API_KEY")
@@ -41,16 +39,57 @@ class Settings(BaseSettings):
 
     # Files/dirs never indexed.
     ignore_dirs: tuple[str, ...] = (
-        ".git", "node_modules", "__pycache__", ".venv", "venv", "dist",
-        "build", ".mypy_cache", ".pytest_cache", ".ruff_cache", ".reposage",
-        ".idea", ".vscode", "target", ".next", "vendor",
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv",
+        "dist",
+        "build",
+        ".mypy_cache",
+        ".pytest_cache",
+        ".ruff_cache",
+        ".reposage",
+        ".idea",
+        ".vscode",
+        "target",
+        ".next",
+        "vendor",
     )
     # Extensions we treat as source code worth indexing.
     code_extensions: tuple[str, ...] = (
-        ".py", ".js", ".jsx", ".ts", ".tsx", ".go", ".rs", ".java", ".kt",
-        ".c", ".h", ".cpp", ".hpp", ".cc", ".cs", ".rb", ".php", ".swift",
-        ".scala", ".sh", ".bash", ".sql", ".md", ".rst", ".toml", ".yaml",
-        ".yml", ".json", ".tf", ".proto", ".vue", ".svelte",
+        ".py",
+        ".js",
+        ".jsx",
+        ".ts",
+        ".tsx",
+        ".go",
+        ".rs",
+        ".java",
+        ".kt",
+        ".c",
+        ".h",
+        ".cpp",
+        ".hpp",
+        ".cc",
+        ".cs",
+        ".rb",
+        ".php",
+        ".swift",
+        ".scala",
+        ".sh",
+        ".bash",
+        ".sql",
+        ".md",
+        ".rst",
+        ".toml",
+        ".yaml",
+        ".yml",
+        ".json",
+        ".tf",
+        ".proto",
+        ".vue",
+        ".svelte",
     )
     max_file_bytes: int = 1_000_000  # skip files larger than ~1 MB
 

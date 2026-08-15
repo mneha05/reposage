@@ -82,6 +82,4 @@ class VectorStore:
     @staticmethod
     def exists(directory: str | Path) -> bool:
         directory = Path(directory)
-        return (directory / "vectors.npy").exists() and (
-            directory / "chunks.json"
-        ).exists()
+        return (directory / "vectors.npy").exists() and (directory / "chunks.json").exists()

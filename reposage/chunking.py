@@ -15,15 +15,15 @@ from dataclasses import dataclass
 # Language-agnostic "this line starts a new top-level construct" heuristics.
 # Kept intentionally simple and robust rather than a full parser per language.
 _BOUNDARY_PATTERNS: tuple[re.Pattern[str], ...] = (
-    re.compile(r"^\s*(async\s+)?def\s+\w+"),            # python func
-    re.compile(r"^\s*class\s+\w+"),                      # python/other class
+    re.compile(r"^\s*(async\s+)?def\s+\w+"),  # python func
+    re.compile(r"^\s*class\s+\w+"),  # python/other class
     re.compile(r"^\s*(export\s+)?(default\s+)?(async\s+)?function\s+\w+"),  # js/ts
-    re.compile(r"^\s*(export\s+)?(abstract\s+)?class\s+\w+"),               # ts/java
+    re.compile(r"^\s*(export\s+)?(abstract\s+)?class\s+\w+"),  # ts/java
     re.compile(r"^\s*(export\s+)?(const|let|var)\s+\w+\s*=\s*(async\s*)?\("),  # js arrow fn
-    re.compile(r"^\s*func\s+"),                          # go
-    re.compile(r"^\s*(pub\s+)?(async\s+)?fn\s+\w+"),    # rust
+    re.compile(r"^\s*func\s+"),  # go
+    re.compile(r"^\s*(pub\s+)?(async\s+)?fn\s+\w+"),  # rust
     re.compile(r"^\s*(public|private|protected|static|final|\s)+[\w<>\[\]]+\s+\w+\s*\("),  # java/c#
-    re.compile(r"^\s*#{1,6}\s"),                         # markdown heading
+    re.compile(r"^\s*#{1,6}\s"),  # markdown heading
     re.compile(r"^\s*(type|interface|enum|struct)\s+\w+"),
 )
 
@@ -36,9 +36,9 @@ _SYMBOL_RE = re.compile(
 class Chunk:
     """A retrievable slice of a source file."""
 
-    path: str            # repo-relative path
-    start_line: int      # 1-indexed, inclusive
-    end_line: int        # 1-indexed, inclusive
+    path: str  # repo-relative path
+    start_line: int  # 1-indexed, inclusive
+    end_line: int  # 1-indexed, inclusive
     text: str
     symbols: tuple[str, ...] = ()
 

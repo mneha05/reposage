@@ -36,12 +36,9 @@ class PackedContext:
     def render(self) -> str:
         """Render packed chunks as a numbered, citeable context block."""
         blocks = []
-        for i, (chunk, score) in enumerate(
-            zip(self.chunks, self.scores, strict=False), start=1
-        ):
+        for i, (chunk, score) in enumerate(zip(self.chunks, self.scores, strict=False), start=1):
             blocks.append(
-                f"[{i}] {chunk.header()}  (relevance {score:.2f})\n"
-                f"```\n{chunk.text}\n```"
+                f"[{i}] {chunk.header()}  (relevance {score:.2f})\n```\n{chunk.text}\n```"
             )
         return "\n\n".join(blocks)
 
@@ -50,11 +47,7 @@ class PackedContext:
 
 
 def _overlaps(a: Chunk, b: Chunk) -> bool:
-    return (
-        a.path == b.path
-        and a.start_line <= b.end_line
-        and b.start_line <= a.end_line
-    )
+    return a.path == b.path and a.start_line <= b.end_line and b.start_line <= a.end_line
 
 
 def pack_context(

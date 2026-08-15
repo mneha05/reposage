@@ -77,9 +77,7 @@ def ingest_repo(
         if source is None:
             continue
         rel = str(path.relative_to(root)).replace("\\", "/")
-        chunks = chunk_file(
-            rel, source, settings.chunk_lines, settings.chunk_overlap_lines
-        )
+        chunks = chunk_file(rel, source, settings.chunk_lines, settings.chunk_overlap_lines)
         all_chunks.extend(chunks)
         file_count += 1
         if file_count % 50 == 0:
@@ -110,9 +108,7 @@ def ingest_repo(
         "embedding_dim": embedder.dim,
         "created_at": time.time(),
     }
-    (index_dir / "manifest.json").write_text(
-        json.dumps(manifest, indent=2), encoding="utf-8"
-    )
+    (index_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     elapsed = time.time() - started
     log(f"Index ready in {elapsed:.1f}s → {index_dir}")

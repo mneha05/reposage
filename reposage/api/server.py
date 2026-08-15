@@ -95,9 +95,7 @@ async def ask(question: str, repo: str | None = None) -> StreamingResponse:
         try:
             engine.answer(question, emit)
         except Exception as exc:  # noqa: BLE001 — surface engine errors to the client
-            loop.call_soon_threadsafe(
-                events.put_nowait, {"type": "error", "text": str(exc)}
-            )
+            loop.call_soon_threadsafe(events.put_nowait, {"type": "error", "text": str(exc)})
         finally:
             loop.call_soon_threadsafe(events.put_nowait, _SENTINEL)
 
