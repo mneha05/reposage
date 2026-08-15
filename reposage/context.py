@@ -36,7 +36,9 @@ class PackedContext:
     def render(self) -> str:
         """Render packed chunks as a numbered, citeable context block."""
         blocks = []
-        for i, (chunk, score) in enumerate(zip(self.chunks, self.scores), start=1):
+        for i, (chunk, score) in enumerate(
+            zip(self.chunks, self.scores, strict=False), start=1
+        ):
             blocks.append(
                 f"[{i}] {chunk.header()}  (relevance {score:.2f})\n"
                 f"```\n{chunk.text}\n```"

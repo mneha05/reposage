@@ -46,7 +46,7 @@ def ask(
         engine = RepoSage(path)
     except FileNotFoundError as exc:
         console.print(f"[red]{exc}[/]")
-        raise typer.Exit(1)
+        raise typer.Exit(1) from exc
 
     console.print(Panel.fit(f"[bold cyan]Q:[/] {question}", border_style="cyan"))
     state = {"answering": False}
