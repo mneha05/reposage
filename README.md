@@ -8,7 +8,7 @@
 
 **Multi-agent · Retrieval-Augmented Generation · Context-window engineering · Streaming**
 
-[![CI](https://github.com/your-username/reposage/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/reposage/actions)
+[![CI](https://github.com/mneha05/reposage/actions/workflows/ci.yml/badge.svg)](https://github.com/mneha05/reposage/actions)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![Built with Claude](https://img.shields.io/badge/LLM-Claude-8A63D2)](https://www.anthropic.com/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)](https://fastapi.tiangolo.com/)
@@ -99,7 +99,7 @@ flowchart LR
 ### 1. Install
 
 ```bash
-git clone https://github.com/your-username/reposage.git
+git clone https://github.com/mneha05/reposage.git
 cd reposage
 pip install -e .            # add ".[embeddings]" for neural embeddings
 cp .env.example .env        # then set ANTHROPIC_API_KEY
