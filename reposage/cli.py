@@ -80,6 +80,45 @@ def ask(
 
 
 @app.command()
+def stats(path: str = typer.Argument(..., help="Path to an already-indexed repository.")) -> None:
+    """Show statistics about a repository's index."""
+    from rich.table import Table
+
+    from .stats import index_stats
+
+    try:
+        s = index_stats(path)
+    except FileNotFoundError as exc:
+        console.print(f"[red]{exc}[/]")
+        raise typer.Exit(1) from exc
+
+    console.print(
+        Panel.fit(
+            f"[bold]{s.repo_root}[/]\n"
+            f"[green]{s.files_indexed}[/] files · [green]{s.chunks_indexed}[/] chunks · "
+            f"embedder [cyan]{s.embedder}[/] (dim {s.embedding_dim}) · "
+            f"avg [cyan]{s.avg_chunk_lines}[/] lines/chunk",
+            title="RepoSage index",
+            border_style="cyan",
+        )
+    )
+
+    ext_table = Table(title="By file type", show_edge=False)
+    ext_table.add_column("ext", style="cyan")
+    ext_table.add_column("chunks", justify="right")
+    for ext, n in list(s.by_extension.items())[:12]:
+        ext_table.add_row(ext, str(n))
+    console.print(ext_table)
+
+    top_table = Table(title="Most-chunked files", show_edge=False)
+    top_table.add_column("file", style="dim")
+    top_table.add_column("chunks", justify="right")
+    for fpath, n in s.top_files:
+        top_table.add_row(fpath, str(n))
+    console.print(top_table)
+
+
+@app.command()
 def serve(
     host: str = typer.Option("127.0.0.1", help="Bind host."),
     port: int = typer.Option(8000, help="Bind port."),
